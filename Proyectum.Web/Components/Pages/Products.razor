@@ -1,0 +1,114 @@
+@page "/products"
+@using Proyectum.Core
+@inject ProductService ProductService
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+
+<button class="btn btn-primary" @onclick="ShowAddForm">Add Product</button>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (showAddForm)
+{
+    <div class="modal" style="display: block; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Product</h5>
+                    <button type="button" class="btn-close" @onclick="HideAddForm"></button>
+                </div>
+                <div class="modal-body">
+                    <form @onsubmit="AddProduct">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" @bind="newProduct.Name" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" step="0.01" class="form-control" id="price" @bind="newProduct.Price" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="stock" class="form-label">Stock</label>
+                            <input type="number" class="form-control" id="stock" @bind="newProduct.Stock" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                        <button type="button" class="btn btn-secondary" @onclick="HideAddForm">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Product> products = new();
+    private bool showAddForm = false;
+    private Product newProduct = new() { Id = "", Name = "", Price = 0, Stock = 0 };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+    }
+
+    private async Task LoadProducts()
+    {
+        var result = await ProductService.GetAllProductsAsync();
+        if (result.IsOk)
+        {
+            products = result.ResultValue.ToList();
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"Error loading products: {result.ErrorValue}");
+        }
+    }
+
+    private void ShowAddForm()
+    {
+        showAddForm = true;
+        newProduct = new Product { Id = "", Name = "", Price = 0, Stock = 0 };
+    }
+
+    private void HideAddForm()
+    {
+        showAddForm = false;
+    }
+
+    private async Task AddProduct()
+    {
+        var result = await ProductService.AddProductAsync(newProduct);
+        if (result.IsOk)
+        {
+            await LoadProducts();
+            HideAddForm();
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"Error adding product: {result.ErrorValue}");
+        }
+    }
+}

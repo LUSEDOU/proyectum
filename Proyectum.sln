@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Proyectum.Web", "Proyectum.Web\Proyectum.Web.csproj", "{C39C6136-F203-4D5B-BCEE-D1E369CE93EA}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Proyectum.Core", "Proyectum.Core\Proyectum.Core.fsproj", "{F938C57C-1613-4BC2-B835-8FBC4851CFC4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Proyectum.Tests", "Proyectum.Tests\Proyectum.Tests.csproj", "{A8C68FB5-154F-4E1D-85B7-FF03AE7B9BF2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C39C6136-F203-4D5B-BCEE-D1E369CE93EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C39C6136-F203-4D5B-BCEE-D1E369CE93EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C39C6136-F203-4D5B-BCEE-D1E369CE93EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C39C6136-F203-4D5B-BCEE-D1E369CE93EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F938C57C-1613-4BC2-B835-8FBC4851CFC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F938C57C-1613-4BC2-B835-8FBC4851CFC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F938C57C-1613-4BC2-B835-8FBC4851CFC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F938C57C-1613-4BC2-B835-8FBC4851CFC4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8C68FB5-154F-4E1D-85B7-FF03AE7B9BF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8C68FB5-154F-4E1D-85B7-FF03AE7B9BF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8C68FB5-154F-4E1D-85B7-FF03AE7B9BF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8C68FB5-154F-4E1D-85B7-FF03AE7B9BF2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
